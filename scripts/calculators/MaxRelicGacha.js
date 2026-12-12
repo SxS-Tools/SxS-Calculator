@@ -75,7 +75,7 @@ export class MaxRelicGacha extends Calculator {
             { name: "Legendary Auroral Badge", inputName: "legendary", type: "NUMBER" },
             { name: "Mythic Auroral Badge", inputName: "mythic", type: "NUMBER" },
             { name: "Auroral Elemental Badge", inputName: "elemental", type: "NUMBER" },
-            { name: "Rounded Milestone Points In Thousands", inputName: "roundedPoints", type: "NUMBER", note: "You can find this in your milestone rewards menu as total pts." },
+            { name: "Rounded Milestone Points In Tens", inputName: "roundedPoints", type: "NUMBER", note: "You can find this in your milestone rewards menu as total pts." },
             { name: "Next 2 Milestone Requirements Equal", inputName: "isAtTenth", type: "TOGGLE", default: true },
             { name: "Current Milestone Progress", inputName: "milestoneOffset", type: "NUMBER", max: Calculator.MILESTONE_REQUIREMENT / 10 - 1 },
             { name: "Dawnium", inputName: "dawnium", type: "NUMBER" },
