@@ -31,6 +31,7 @@ export class MaxFantomonSummons extends Calculator {
         return [
             { name: "Bond Trinkets", inputName: "trinkets", type: "NUMBER" },
             { name: "Milestone Offset", inputName: "milestoneOffset", type: "NUMBER" },
+            { name: "Pulls Since Last Summon Crystal", inputName: "summonCrystalOffset", type: "NUMBER", note: "Exclusive so do not include the pull with the drop.", max: 9 },
             { name: "Dawnium", inputName: "dawnium", type: "NUMBER" },
             { name: "Luminium", inputName: "luminium", type: "NUMBER" }
         ];
@@ -41,11 +42,10 @@ export class MaxFantomonSummons extends Calculator {
      * @param {Record<string, number>} inputs
      * @returns {Map<string, number|string>}
      */
-    calculate({ trinkets, milestoneOffset, dawnium, luminium }) {
+    calculate({ trinkets, milestoneOffset, summonCrystalOffset, dawnium, luminium }) {
         const totalTrinkets = trinkets + this.calculateMaxBought(dawnium, luminium, MaxFantomonSummons);
         const totalMilestones = this.calculateMilestones(totalTrinkets, milestoneOffset);
-        // TODO: This has a pitty so compute with pitty
-        const estimatedSummonCrystals = Math.floor(totalTrinkets * MaxFantomonSummons.SUMMON_CRYSTAL_CHANCE);
+        const estimatedSummonCrystals = this.calculateDropsWithPity(totalTrinkets, MaxFantomonSummons.SUMMON_CRYSTAL_CHANCE, 10, summonCrystalOffset);
 
         return new Map([
             [ "Bond Trinkets", totalTrinkets ],
