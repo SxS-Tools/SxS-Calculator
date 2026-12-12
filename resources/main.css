@@ -120,6 +120,7 @@ input:focus, select:focus {
     }
 
     .box {
+        width: stretch;
         max-width: var(--max-width);
         background-color: var(--secondary);
         border: var(--border);
