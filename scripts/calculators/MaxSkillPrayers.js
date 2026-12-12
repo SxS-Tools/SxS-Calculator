@@ -29,11 +29,11 @@ export class MaxSkillPrayers extends Calculator {
      */
     getInputs() {
         return [
-            { name: "Stellatie", inputName: "stellatie", type: "NUMBER" },
-            { name: "Stellatie Milestone Offset", inputName: "stellatieOffset", type: "NUMBER" },
-            { name: "Covenite", inputName: "covenite", type: "NUMBER" },
-            { name: "Covenite Milestone Offset", inputName: "coveniteOffset", type: "NUMBER" },
-            { name: "Skill Shard Vouchers", inputName: "skillShardVouchers", type: "NUMBER" },
+            { name: "Stellatie", inputName: "stellatie", type: "NUMBER", essential: true },
+            { name: "Stellatie Milestone Offset", inputName: "stellatieOffset", type: "NUMBER", essential: true },
+            { name: "Covenite", inputName: "covenite", type: "NUMBER", essential: true },
+            { name: "Covenite Milestone Offset", inputName: "coveniteOffset", type: "NUMBER", essential: true },
+            { name: "Skill Shard Vouchers", inputName: "skillShardVouchers", type: "NUMBER", essential: true },
             { name: "Dawnium", inputName: "dawnium", type: "NUMBER" },
             { name: "Luminium", inputName: "luminium", type: "NUMBER" }
         ];

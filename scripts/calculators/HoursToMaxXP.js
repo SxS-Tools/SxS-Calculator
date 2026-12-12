@@ -23,8 +23,8 @@ export class HoursToMaxXP extends Calculator {
      */
     getInputs() {
         return [
-            { name: "XP Per Hour", inputName: "xpPerHour", type: "NUMBER", min: 1 },
-            { name: "Max XP", inputName: "maxXp", type: "NUMBER" }
+            { name: "XP Per Hour", inputName: "xpPerHour", type: "NUMBER", note: "Use the EXP/Hr field", essential: true, min: 1 },
+            { name: "Max XP", inputName: "maxXp", note: "Use the EXP Reserve field", type: "NUMBER", essential: true }
         ];
     }
 

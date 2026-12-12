@@ -70,14 +70,34 @@ export class MaxRelicGacha extends Calculator {
      */
     getInputs() {
         return [
-            { name: "Rare Auroral Badge", inputName: "rare", type: "NUMBER" },
-            { name: "Epic Auroral Badge", inputName: "epic", type: "NUMBER" },
-            { name: "Legendary Auroral Badge", inputName: "legendary", type: "NUMBER" },
-            { name: "Mythic Auroral Badge", inputName: "mythic", type: "NUMBER" },
-            { name: "Auroral Elemental Badge", inputName: "elemental", type: "NUMBER" },
-            { name: "Rounded Milestone Points In Tens", inputName: "roundedPoints", type: "NUMBER", note: "You can find this in your milestone rewards menu as total pts." },
-            { name: "Next 2 Milestone Requirements Equal", inputName: "isAtTenth", type: "TOGGLE", default: true },
-            { name: "Current Milestone Progress", inputName: "milestoneOffset", type: "NUMBER", max: Calculator.MILESTONE_REQUIREMENT / 10 - 1 },
+            { name: "Rare Auroral Badge", inputName: "rare", type: "NUMBER", essential: true },
+            { name: "Epic Auroral Badge", inputName: "epic", type: "NUMBER", essential: true },
+            { name: "Legendary Auroral Badge", inputName: "legendary", type: "NUMBER", essential: true },
+            { name: "Mythic Auroral Badge", inputName: "mythic", type: "NUMBER", essential: true },
+            { name: "Auroral Elemental Badge", inputName: "elemental", type: "NUMBER", essential: true },
+            {
+                name: "Rounded Milestone Points In Tens",
+                inputName: "roundedPoints",
+                type: "NUMBER",
+                note: "You can find this in your milestone rewards menu as total pts.",
+                essential: true
+            },
+            {
+                name: "Next 2 Milestones Same Tenth",
+                inputName: "isAtTenth",
+                type: "TOGGLE",
+                note: "Are the next 2 milestones at the same tenth (e.g. 2.01K and 2.01K)?",
+                essential: true,
+                default: true
+            },
+            {
+                name: "Current Milestone Progress",
+                inputName: "milestoneOffset",
+                type: "NUMBER",
+                note: "The n in the n/5 milestone progress shown in the gacha.",
+                essential: true,
+                max: MaxRelicGacha.GACHA_MILESTONE_REQUIREMENT - 1
+            },
             { name: "Dawnium", inputName: "dawnium", type: "NUMBER" },
             { name: "Luminium", inputName: "luminium", type: "NUMBER" }
         ];

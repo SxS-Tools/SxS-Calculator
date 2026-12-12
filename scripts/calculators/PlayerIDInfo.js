@@ -26,7 +26,7 @@ export class PlayerIDInfo extends Calculator {
      */
     getInputs() {
         return [
-            { name: "Player ID", inputName: "playerId", type: "NUMBER" }
+            { name: "Player ID", inputName: "playerId", type: "NUMBER", essential: true }
         ];
     }
 

@@ -18,6 +18,7 @@
     --active-checkbox-background: #73A0F0;
     --submit-background: #3F3F52;
     --text-color: #FFF;
+    --essential-color: #DB6756;
     --border: var(--border-size) solid #1C1C1F;
 }
 
@@ -87,6 +88,17 @@ input:hover, select:hover {
 input:focus, select:focus {
     outline: none;
     background-color: var(--focus-input-background);
+}
+
+.tooltip {
+    position: absolute;
+    top: calc(100% + 0.3rem);
+    left: 0;
+    background-color: var(--tooltip-background);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    padding: calc(var(--ui-padding) / 2);
+    z-index: 100;
 }
 
 .content {
@@ -159,23 +171,30 @@ input:focus, select:focus {
                     width: 100%;
                     max-width: calc(var(--max-width) / 3);
                 }
-    
-                .has-tooltip {
-                    cursor: help;
+
+                .calculator-input-label {
                     position: relative;
-                    text-decoration: underline dashed;
-                    text-underline-offset: 0.2rem;
-                    text-decoration-thickness: 0.05rem;
-    
-                    .tooltip {
+                    width: stretch;
+
+                    .has-tooltip {
+                        cursor: help;
+                        text-decoration: underline dashed;
+                        text-underline-offset: 0.2rem;
+                        text-decoration-thickness: 0.05rem;
+                    }
+
+                    .essential {
+                        position: relative;
+                    }
+
+                    .essential::after {
                         position: absolute;
-                        top: calc(100% + 0.3rem);
-                        left: 0;
-                        background-color: var(--tooltip-background);
-                        border: var(--border);
-                        border-radius: var(--border-radius);
-                        padding: var(--ui-padding);
-                        z-index: 10;
+                        top: -0.2rem;
+                        left: calc(100% + 0.3rem);
+                        content: "*";
+                        color: var(--essential-color);
+                        font-weight: bold;
+                        font-size: 1.1rem;
                     }
                 }
             }

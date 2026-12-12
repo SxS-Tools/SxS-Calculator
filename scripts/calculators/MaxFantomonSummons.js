@@ -29,8 +29,8 @@ export class MaxFantomonSummons extends Calculator {
      */
     getInputs() {
         return [
-            { name: "Bond Trinkets", inputName: "trinkets", type: "NUMBER" },
-            { name: "Milestone Offset", inputName: "milestoneOffset", type: "NUMBER" },
+            { name: "Bond Trinkets", inputName: "trinkets", type: "NUMBER", essential: true },
+            { name: "Milestone Offset", inputName: "milestoneOffset", type: "NUMBER", essential: true },
             { name: "Pulls Since Last Summon Crystal", inputName: "summonCrystalOffset", type: "NUMBER", note: "Exclusive so do not include the pull with the drop.", max: 9 },
             { name: "Dawnium", inputName: "dawnium", type: "NUMBER" },
             { name: "Luminium", inputName: "luminium", type: "NUMBER" }
