@@ -69,18 +69,26 @@ export class Calculator {
      * @param {number} exclusivePullsSince 
      */
     calculateDropsWithPity(totalPulls, chance, pity, exclusivePullsSince) {
-        if (totalPulls == 0) return 0;
+        if (totalPulls <= 0 || chance <= 0) return 0;
+        if (chance >= 1) return totalPulls;
+        if (exclusivePullsSince >= pity) throw new Error("You are giving more pulls than the pity allows. Invalid input.");
 
-        const pullsUntilPity = pity - exclusivePullsSince;
-
-        if (totalPulls < pullsUntilPity) return totalPulls * chance;
-
-        const firstSemiPity = (pullsUntilPity - 1) * chance + 1;
+        const pullsUntilPity = Math.min(pity - exclusivePullsSince, totalPulls);
         const remainingPullsAfterPity = totalPulls - pullsUntilPity;
-        const pityHits = Math.floor(remainingPullsAfterPity / pity);
-        const leftoverPulls = remainingPullsAfterPity % pity;
-        const pullsWithPity = pityHits * ((pity - 1) * chance + 1);
 
-        return Math.floor(firstSemiPity + pullsWithPity + leftoverPulls * chance);
+        return this.calculatePullEstimate(pullsUntilPity, chance, pity - exclusivePullsSince) +
+            this.calculatePullEstimate(remainingPullsAfterPity, chance, pity);
+    }
+
+    /**
+     * @private
+     * @param {number} totalPulls 
+     * @param {number} chance
+     * @param {number} pity
+     */
+    calculatePullEstimate(totalPulls, chance, pity) {
+        if (totalPulls <= 0) return 0;
+
+        return chance / (1 - Math.pow(1 - chance, pity)) * totalPulls;
     }
 }
