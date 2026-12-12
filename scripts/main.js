@@ -131,38 +131,3 @@ function makeInput(inputInfo) {
 
     return div;
 }
-
-
-
-// /**
-//  * @param {string} id
-//  * @param {HTMLLabelElement} label
-//  * @param {string} note
-//  * @returns {void}
-//  */
-// function addTooltip(id, label, note) {
-//     const existing = document.querySelector(".tooltip");
-
-//     if (existing) {
-//         if (existing.id == id) {
-//             existing.remove();
-//         }
-        
-//         return;
-//     }
-
-//     const tooltip = document.createElement("span");
-
-//     tooltip.innerHTML = note;
-//     tooltip.id = id;
-
-//     tooltip.classList.add("tooltip");
-//     label.appendChild(tooltip);
-// }
-
-// /**
-//  * @returns {void}
-//  */
-// function removeTooltip() {
-//     document.querySelector(".tooltip")?.remove();
-// }
