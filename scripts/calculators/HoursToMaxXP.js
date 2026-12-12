@@ -1,0 +1,46 @@
+/// @ts-check
+/// <reference path="../index.d.ts" />
+
+import { Calculator } from "./Calculator.js";
+
+export class HoursToMaxXP extends Calculator {
+
+    /**
+     * @public
+     * @readonly
+     */
+    static NAME = "Hours To Max XP";
+
+    /**
+     * @private
+     * @readonly
+     */
+    static DAILY_HOUR_SKIP = 2
+
+    /**
+     * @public
+     * @return {Input[]}
+     */
+    getInputs() {
+        return [
+            { name: "XP Per Hour", inputName: "xpPerHour", type: "NUMBER", min: 1 },
+            { name: "Max XP", inputName: "maxXp", type: "NUMBER" }
+        ];
+    }
+
+    /**
+     * @public
+     * @param {Record<string, number>} inputs
+     * @returns {Map<string, number|string>}
+     */
+    calculate({ xpPerHour, maxXp }) {
+        // TODO: Take the current time of day into account since you can end up in a situation where *technically* you get an extra skip
+        const totalHours = maxXp / xpPerHour;
+        const totalHoursWithSpeedups = totalHours - Math.floor(totalHours / 24) * HoursToMaxXP.DAILY_HOUR_SKIP;
+
+        return new Map([
+            [ "Total Hours", totalHours ],
+            [ "Total Hours With Speedups", totalHoursWithSpeedups ]
+        ]);
+    }
+}

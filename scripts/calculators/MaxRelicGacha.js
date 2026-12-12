@@ -1,0 +1,154 @@
+/// @ts-check
+/// <reference path="../index.d.ts" />
+
+import { Calculator } from "./Calculator.js";
+
+export class MaxRelicGacha extends Calculator {
+
+    /**
+     * @public
+     * @readonly
+     */
+    static NAME = "Max Gacha Pulls";
+
+    /**
+     * @public
+     * @readonly
+     */
+    static COST = 8;
+
+    /**
+     * @private
+     * @readonly
+     */
+    static BADGES_PER_PULL = 10;
+
+    /**
+     * @private
+     * @readonly
+     */
+    static BADGES_PER_MILESTONE = 5;
+
+    /**
+     * @private
+     * @readonly
+     */
+    static POINTS_PER_PULL = {
+        rare: 10,
+        epic: 20,
+        legendary: 30,
+        mythic: 50,
+        elemental: 0
+    };
+
+    /**
+     * @private
+     * @readonly
+     */
+    static MILESTONE_SEQUENCE = [
+        "epic",
+        "epic",
+        "legendary",
+        "epic",
+        "epic",
+        "elemental",
+        "epic",
+        "epic",
+        "legendary",
+        "epic",
+        "epic",
+        "mythic"
+    ];
+
+    /**
+     * @public
+     * @return {Input[]}
+     */
+    getInputs() {
+        return [
+            { name: "Rare Auroral Badge", inputName: "rare", type: "NUMBER" },
+            { name: "Epic Auroral Badge", inputName: "epic", type: "NUMBER" },
+            { name: "Legendary Auroral Badge", inputName: "legendary", type: "NUMBER" },
+            { name: "Mythic Auroral Badge", inputName: "mythic", type: "NUMBER" },
+            { name: "Auroral Elemental Badge", inputName: "elemental", type: "NUMBER" },
+            { name: "Rounded Milestone Points In Thousands", inputName: "roundedPoints", type: "NUMBER", note: "You can find this in your milestone rewards menu." },
+            { name: "Next 2 Milestone Requirements Equal", inputName: "isAtHundred", type: "TOGGLE", default: true },
+            { name: "Current Milestone Progress", inputName: "milestoneOffset", type: "NUMBER", max: Calculator.MILESTONE_REQUIREMENT / 10 - 1 },
+            { name: "Dawnium", inputName: "dawnium", type: "NUMBER" },
+            { name: "Luminium", inputName: "luminium", type: "NUMBER" }
+        ];
+    }
+
+    /**
+     * @public
+     * @param {Record<string, number>} inputs
+     * @returns {Map<string, number|string>}
+     */
+    calculate({ rare, epic, legendary, mythic, elemental, roundedPoints, isAtHundred, milestoneOffset, dawnium, luminium }) {
+        // Calculate how much is leftover after the initial pulls
+        const leftovers = {
+            epic: epic % MaxRelicGacha.BADGES_PER_PULL,
+            legendary: legendary % MaxRelicGacha.BADGES_PER_PULL,
+            mythic: mythic % MaxRelicGacha.BADGES_PER_PULL,
+            elemental: elemental % MaxRelicGacha.BADGES_PER_PULL
+        };
+        // Calculate the initial amount of pulls per rarity
+        const pulls = {
+            rare: this.calculateGachaPulls(rare + this.calculateMaxBought(dawnium, luminium, MaxRelicGacha)),
+            epic: this.calculateGachaPulls(epic),
+            legendary: this.calculateGachaPulls(legendary),
+            mythic: this.calculateGachaPulls(mythic),
+            elemental: this.calculateGachaPulls(elemental)
+        };
+        // Calculate the last milestone amount of points
+        const doubleMilestone = Calculator.MILESTONE_REQUIREMENT * 2;
+        const lastMilestoneRequirement = Math.floor(roundedPoints / doubleMilestone) * doubleMilestone + (isAtHundred ? 0 : Calculator.MILESTONE_REQUIREMENT);
+        // Calculate the initial heap of points accumulated from pulls
+        const initialPoints = Object.entries(pulls).reduce((acc, [rarity, pulls]) => acc + MaxRelicGacha.POINTS_PER_PULL[rarity] * pulls, 0);
+
+        for (
+            let milestones = this.calculateMilestones(initialPoints),
+            points = lastMilestoneRequirement + milestoneOffset * 10 + initialPoints,
+            sequenceOffset = (lastMilestoneRequirement / Calculator.MILESTONE_REQUIREMENT + 1) % MaxRelicGacha.MILESTONE_SEQUENCE.length,
+            totalMilestones = this.calculateMilestones(points);
+            milestones > 0;
+            milestones--,
+            sequenceOffset = (sequenceOffset + 1) % MaxRelicGacha.MILESTONE_SEQUENCE.length
+        ) {
+            const rarity = MaxRelicGacha.MILESTONE_SEQUENCE[sequenceOffset];
+            leftovers[rarity] += MaxRelicGacha.BADGES_PER_MILESTONE;
+
+            // If no new pulls are available, continue to processing the next milestone
+            if (leftovers[rarity] < MaxRelicGacha.BADGES_PER_PULL) {
+                continue;
+            }
+
+            points += MaxRelicGacha.POINTS_PER_PULL[rarity];
+            leftovers[rarity] -= MaxRelicGacha.BADGES_PER_PULL;
+            pulls[rarity]++;
+
+            // Check if a new milestone was unlocked
+            if (this.calculateMilestones(points) > totalMilestones) {
+                totalMilestones++;
+                milestones++;
+            }
+        }
+
+        return new Map([
+            [ "Total Rare Pulls", pulls.rare ],
+            [ "Total Epic Pulls", pulls.epic ],
+            [ "Total Legendary Pulls", pulls.legendary ],
+            [ "Total Mythic Pulls", pulls.mythic ],
+            [ "Total Elemental Pulls", pulls.elemental ]
+        ]);
+    }
+
+    /**
+     * @private
+     * @param {number} badges
+     * @returns {number}
+     */
+    calculateGachaPulls(badges) {
+        return Math.floor(badges / MaxRelicGacha.BADGES_PER_PULL);
+    }
+};
