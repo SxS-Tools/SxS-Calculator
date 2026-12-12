@@ -31,7 +31,6 @@
 body {
     background-color: var(--background);
     font-size: var(--font-size);
-    padding: var(--ui-padding);
 }
 
 input, select {
@@ -90,108 +89,116 @@ input:focus, select:focus {
     background-color: var(--focus-input-background);
 }
 
-footer {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    background-color: var(--secondary);
-    width: 100%;
-    padding: var(--ui-padding);
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 100vw;
+    min-height: 100vh;
+    gap: var(--ui-padding);
 
-    .footer-content {
-        display: flex;
-        justify-content: space-between;
-        width: auto;
-        max-width: var(--max-width);
-        margin-left: auto;
-        margin-right: auto;
-
-        img {
-            width: 2rem;
-        }
-    }
-}
-
-.box {
-    max-width: var(--max-width);
-    background-color: var(--secondary);
-    border: var(--border);
-    border-radius: var(--border-radius);
-    overflow: hidden;
-    margin-left: auto;
-    margin-right: auto;
-
-    .title {
-        display: flex;
-        background-color: var(--box-title);
-        border-radius: var(--border-radius);
-        gap: var(--ui-padding);
-        padding: var(--ui-padding);
-
-        h1 {
-            font-size: x-large;
-        }
-    }
-
-    #calculator-form {
-        display: flex;
-        flex-flow: row wrap;
-        gap: var(--ui-padding);
+    footer {
+        background-color: var(--secondary);
+        width: 100vw;
         padding: var(--ui-padding);
     
-        .calculator-input {
+        .footer-content {
             display: flex;
-            flex-direction: column;
-            flex: calc(50% - var(--ui-padding));
-            align-items: flex-start;
+            align-items: center;
             justify-content: space-between;
-            row-gap: calc(var(--ui-padding) / 3);
-            max-width: calc(50% - var(--ui-padding) / 2);
-
-            input[type="number"] {
-                width: 100%;
-                max-width: calc(var(--max-width) / 3);
+            width: auto;
+            max-width: var(--max-width);
+            gap: var(--ui-padding);
+            margin-left: auto;
+            margin-right: auto;
+    
+            img {
+                width: 2rem;
             }
+        }
+    }
 
-            .has-tooltip {
-                cursor: help;
-                position: relative;
-                text-decoration: underline dashed;
-                text-underline-offset: 0.2rem;
-                text-decoration-thickness: 0.05rem;
-
-                .tooltip {
-                    position: absolute;
-                    top: calc(100% + 0.3rem);
-                    left: 0;
-                    background-color: var(--tooltip-background);
-                    border: var(--border);
-                    border-radius: var(--border-radius);
-                    padding: var(--ui-padding);
-                    z-index: 10;
+    .box {
+        max-width: var(--max-width);
+        background-color: var(--secondary);
+        border: var(--border);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        margin: var(--ui-padding);
+    
+        .title {
+            display: flex;
+            background-color: var(--box-title);
+            border-radius: var(--border-radius);
+            gap: var(--ui-padding);
+            padding: var(--ui-padding);
+    
+            h1 {
+                font-size: x-large;
+            }
+        }
+    
+        #calculator-form {
+            display: flex;
+            flex-flow: row wrap;
+            gap: var(--ui-padding);
+            padding: var(--ui-padding);
+        
+            .calculator-input {
+                display: flex;
+                flex-direction: column;
+                flex: calc(50% - var(--ui-padding));
+                align-items: flex-start;
+                justify-content: space-between;
+                row-gap: calc(var(--ui-padding) / 3);
+                max-width: calc(50% - var(--ui-padding) / 2);
+    
+                input[type="number"] {
+                    width: 100%;
+                    max-width: calc(var(--max-width) / 3);
+                }
+    
+                .has-tooltip {
+                    cursor: help;
+                    position: relative;
+                    text-decoration: underline dashed;
+                    text-underline-offset: 0.2rem;
+                    text-decoration-thickness: 0.05rem;
+    
+                    .tooltip {
+                        position: absolute;
+                        top: calc(100% + 0.3rem);
+                        left: 0;
+                        background-color: var(--tooltip-background);
+                        border: var(--border);
+                        border-radius: var(--border-radius);
+                        padding: var(--ui-padding);
+                        z-index: 10;
+                    }
                 }
             }
+    
+            .calculator-submit {
+                width: 100%;
+            }
         }
-
-        .calculator-submit {
-            width: 100%;
+    
+        #calculator-result {
+            display: flex;
+            background-color: var(--box-result);
+            flex-direction: column;
+            gap: calc(var(--ui-padding) / 2);
+            border-radius: var(--border-radius);
+            padding: var(--ui-padding);
+    
+            #calculator-result-paragraph {
+                line-height: 1.5rem;
+            }
         }
-    }
-
-    #calculator-result {
-        display: flex;
-        background-color: var(--box-result);
-        flex-direction: column;
-        gap: calc(var(--ui-padding) / 2);
-        border-radius: var(--border-radius);
-        padding: var(--ui-padding);
-
-        #calculator-result-paragraph {
-            line-height: 1.5rem;
+    
+        #calculator-result.hidden {
+            display: none;
         }
-    }
-
-    #calculator-result.hidden {
-        display: none;
     }
 }
