@@ -73,7 +73,7 @@ form.addEventListener("submit", (event) => {
     result.className = "";
     resultText.innerHTML = Array.from(calculator.calculate(Object.fromEntries(Array.from(form.getElementsByTagName("input"))
         .filter((input) => input.type != "submit")
-        .map((input) => [ input.name, parseInt(input.value) ])))
+        .map((input) => [ input.name, input.type == "number" ? parseInt(input.value) : +input.checked ])))
         .entries())
         .map(([ label, value ]) => `<b>${label}:</b> ${value}`)
         .join("<br>");
