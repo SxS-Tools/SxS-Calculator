@@ -119,6 +119,12 @@ function makeInput(inputInfo) {
 
     div.appendChild(label);
     div.appendChild(input);
+    input.addEventListener("focusin", () => {
+        if (input.value == "0") input.value = ""
+    });
+    input.addEventListener("focusout", () => {
+        if (!input.value) input.value = "0";
+    })
 
     return div;
 }
