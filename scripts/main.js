@@ -120,10 +120,10 @@ function makeInput(inputInfo) {
     div.appendChild(label);
     div.appendChild(input);
     input.addEventListener("focusin", () => {
-        if (input.value == "0") input.value = ""
+        if (input.value == input.min) input.value = ""
     });
     input.addEventListener("focusout", () => {
-        if (!input.value) input.value = "0";
+        if (!input.value) input.value = input.min;
     })
 
     return div;
