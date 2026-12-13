@@ -189,13 +189,12 @@ input:focus, select:focus {
 
                     .essential::after {
                         position: absolute;
-                        top: -0.2rem;
                         left: 100%;
                         content: "*";
                         color: var(--essential-color);
                         font-weight: bold;
                         font-size: 1.1rem;
-                        padding-left: 0.3rem;
+                        padding-left: 0.2rem;
                     }
                 }
             }
