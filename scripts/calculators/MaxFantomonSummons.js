@@ -58,13 +58,13 @@ export class MaxFantomonSummons extends Calculator {
             results: new Map([
                 [ "Bond Trinkets", totalTrinkets ],
                 [ "Total Milestones", totalMilestones ],
-                [ "Predicted Legendary Fantomons", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.legendaryFantomon) ],
-                [ "Predicted Legendary Shards", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.legendaryShard) ],
-                [ "Predicted Summon Crystals", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.summonCrystal) ],
-                [ "Predicted Epic Fantomons", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicFantomon) ],
-                [ "Predicted Epic Shards", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicShard) ],
-                [ "Predicted Epic Aptitude Materials", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicAptitudeMaterial) ],
-                [ "Predicted Rare Aptitude Materials", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.rareAptitudeMaterial) ]
+                [ "Estimated Legendary Fantomons", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.legendaryFantomon) ],
+                [ "Estimated Legendary Shards", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.legendaryShard) ],
+                [ "Estimated Summon Crystals", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.summonCrystal) ],
+                [ "Estimated Epic Fantomons", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicFantomon) ],
+                [ "Estimated Epic Shards", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicShard) ],
+                [ "Estimated Epic Aptitude Materials", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicAptitudeMaterial) ],
+                [ "Estimated Rare Aptitude Materials", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.rareAptitudeMaterial) ]
             ])
         };
     }
