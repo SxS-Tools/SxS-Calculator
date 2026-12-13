@@ -20,14 +20,14 @@ export class Tooltip {
     /**
      * @private
      * @readonly
-     * @type {(event: Event) => void}
+     * @type {(event: MouseEvent) => void}
      */
     addHandler;
 
     /**
      * @private
      * @readonly
-     * @type {(event: Event) => void}
+     * @type {(event: MouseEvent) => void}
      */
     removeHandler;
 
@@ -35,7 +35,13 @@ export class Tooltip {
      * @private
      * @type {HTMLElement?}
      */
-    element;
+    from;
+
+    /**
+     * @private
+     * @type {HTMLElement?}
+     */
+    to;
 
     /**
      * @param {string} id 
@@ -45,34 +51,32 @@ export class Tooltip {
         this.tooltip = document.createElement("span");
         this.tooltip.id = id;
         this.tooltip.innerHTML = innerHTML;
-        this.addHandler = ((event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            this.add();
-        }).bind(this);
-        this.removeHandler = (() => this.remove()).bind(this);
+        this.addHandler = this.add.bind(this);
+        this.removeHandler = this.remove.bind(this);
 
         this.tooltip.classList.add("tooltip");
     }
 
     /**
      * @public
-     * @param {HTMLElement} element
+     * @param {HTMLElement} from
+     * @param {HTMLElement} to
      * @returns {void}
      */
-    apply(element) {
+    apply(from, to) {
         this.unapply();
 
-        this.element = element;
+        this.from = from;
+        this.to = to;
 
         // Mobile or PC
         /// @ts-ignore
         if ("userAgentData" in navigator ? navigator.userAgentData.mobile : /iphone|ipad|ipod|android|blackberry|iemobile|opera mini/i.test(navigator.userAgent)) {
-            this.element.addEventListener("click", this.addHandler);
+            this.from.addEventListener("click", this.addHandler);
             document.addEventListener("click", this.removeHandler);
         } else {
-            this.element.addEventListener("mouseover", this.addHandler);
-            this.element.addEventListener("mouseleave", this.removeHandler);
+            this.from.addEventListener("mouseover", this.addHandler);
+            this.from.addEventListener("mouseleave", this.removeHandler);
         }
         
     }
@@ -82,35 +86,43 @@ export class Tooltip {
      * @returns {void}
      */
     unapply() {
-        if (this.element) {
-            this.element.removeEventListener("mouseover", this.addHandler);
-            this.element.removeEventListener("mouseleave", this.removeHandler);
-            this.element.removeEventListener("click", this.addHandler);
+        if (this.from) {
+            this.from.removeEventListener("mouseover", this.addHandler);
+            this.from.removeEventListener("mouseleave", this.removeHandler);
+            this.from.removeEventListener("click", this.addHandler);
             document.removeEventListener("click", this.removeHandler);
         }
     }
 
     /**
      * @private
+     * @param {MouseEvent} event
      * @returns {void}
      */
-    add() {
+    add(event) {
         const existing = document.querySelector(".tooltip");
+
+        event.preventDefault();
+        event.stopPropagation();
 
         if (existing) {
             existing.remove();
 
-            if (existing.id == this.tooltip.id) return;
+            if (existing.id == this.tooltip.id && event.type == "click") return;
         }
 
-        this.element?.appendChild(this.tooltip);
+        this.to?.appendChild(this.tooltip);
     }
 
     /**
      * @private
+     * @param {MouseEvent} event
      * @returns {void}
      */
-    remove() {
+    remove(event) {
+        // This event loves firing for no reason at all sometimes
+        if (event.relatedTarget == this.from) return;
+
         if (this.tooltip.parentElement) this.tooltip.remove();
     }
 }

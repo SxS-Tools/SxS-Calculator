@@ -109,7 +109,7 @@ function makeInput(inputInfo) {
         const id = inputInfo.inputName + "-tooltip";
 
         label.classList.add("has-tooltip");
-        new Tooltip(id, note).apply(span);
+        new Tooltip(id, note).apply(label, span);
     }
 
     if (inputInfo.type == "NUMBER") {
