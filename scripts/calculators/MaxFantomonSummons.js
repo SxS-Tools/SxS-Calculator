@@ -18,6 +18,20 @@ export class MaxFantomonSummons extends Calculator {
     static COST = 100;
 
     /**
+     * @private
+     * @readonly
+     */
+    static PULL_ODDS = {
+        legendaryFantomon: { chance: 0.0196 },
+        legendaryShard: { chance: 0.1327, amount: 3 },
+        summonCrystal: { chance: 0.1204 },
+        epicFantomon: { chance: 0.0637 },
+        epicShard: { chance: 0.0796, amount: 3 },
+        epicAptitudeMaterial: { chance: 0.1416 },
+        rareAptitudeMaterial: { chance: 0.4424, amount: 3 },
+    };
+
+    /**
      * @public
      * @return {Input[]}
      */
@@ -40,9 +54,17 @@ export class MaxFantomonSummons extends Calculator {
         const totalMilestones = this.calculateMilestones(totalTrinkets, milestoneOffset);
 
         return {
+            note: "Estimations do not take the current pity states into account.",
             results: new Map([
                 [ "Bond Trinkets", totalTrinkets ],
-                [ "Total Milestones", totalMilestones ]
+                [ "Total Milestones", totalMilestones ],
+                [ "Predicted Legendary Fantomons", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.legendaryFantomon) ],
+                [ "Predicted Legendary Shards", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.legendaryShard) ],
+                [ "Predicted Summon Crystals", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.summonCrystal) ],
+                [ "Predicted Epic Fantomons", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicFantomon) ],
+                [ "Predicted Epic Shards", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicShard) ],
+                [ "Predicted Epic Aptitude Materials", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicAptitudeMaterial) ],
+                [ "Predicted Rare Aptitude Materials", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.rareAptitudeMaterial) ]
             ])
         };
     }
