@@ -8,3 +8,8 @@ interface Input {
     min?: number;
     max?: number;
 }
+
+interface Result {
+    note?: string;
+    results: Map<string, number|string>;
+}

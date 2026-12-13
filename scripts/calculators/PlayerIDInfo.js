@@ -33,7 +33,7 @@ export class PlayerIDInfo extends Calculator {
     /**
      * @public
      * @param {Record<string, number>} inputs
-     * @returns {Map<string, number|string>}
+     * @returns {Result}
      */
     calculate({ playerId }) {
         const info = /^(?<region>\d{2})(?<nexus>\d{3})(?<server>\d{2})(?<player>\d{5})$/.exec(playerId.toString());
@@ -49,11 +49,13 @@ export class PlayerIDInfo extends Calculator {
                 [ "Player", parseInt(info.groups.player) ]
             ];
 
-            return new Map(result);
+            return { results: new Map(result) };
         } else {
-            return new Map([
-                [ "Incorrect ID", playerId ]
-            ]);
+            return {
+                results: new Map([
+                    [ "Incorrect ID", playerId ]
+                ])
+            };
         }
     }
 }

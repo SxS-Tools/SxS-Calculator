@@ -5,9 +5,10 @@ import { Tooltip } from "./Tooltip.js";
 import { Calculator } from "./calculators/Calculator.js";
 import { PlayerIDInfo } from "./calculators/PlayerIDInfo.js";
 import { HoursToMaxXP } from "./calculators/HoursToMaxXP.js";
-import { MaxRelicGacha } from "./calculators/MaxRelicGacha.js";
+import { MaxRelicGachas } from "./calculators/MaxRelicGachas.js";
 import { MaxSkillPrayers } from "./calculators/MaxSkillPrayers.js";
 import { MaxFantomonSummons } from "./calculators/MaxFantomonSummons.js";
+import { PredictFantomonSummons } from "./calculators/PredictFantomonSummons.js";
 
 /**
  * @type {{ readonly NAME: string, new(): Calculator }[]}
@@ -15,9 +16,10 @@ import { MaxFantomonSummons } from "./calculators/MaxFantomonSummons.js";
 const calculators = [
     PlayerIDInfo,
     HoursToMaxXP,
-    MaxRelicGacha,
+    MaxRelicGachas,
     MaxSkillPrayers,
-    MaxFantomonSummons
+    MaxFantomonSummons,
+    PredictFantomonSummons
 ];
 const calculatorInstances = new Map(calculators.map((calculator) => [ calculator.NAME, new calculator() ]));
 const form = document.getElementById("calculator-form");
@@ -73,13 +75,15 @@ form.addEventListener("submit", (event) => {
 
     if (!calculator) return;
 
-    result.classList.remove("hidden");
-    resultText.innerHTML = Array.from(calculator.calculate(Object.fromEntries(Array.from(form.getElementsByTagName("input"))
+    const calculatorResult = calculator.calculate(Object.fromEntries(Array.from(form.getElementsByTagName("input"))
         .filter((input) => input.type != "submit")
-        .map((input) => [ input.name, input.type == "number" ? parseInt(input.value) : +input.checked ])))
-        .entries())
+        .map((input) => [ input.name, input.type == "number" ? parseInt(input.value) : +input.checked ])));
+    const note = calculatorResult.note ? `<br><small>${calculatorResult.note}</small>` : "";
+
+    result.classList.remove("hidden");
+    resultText.innerHTML = Array.from(calculatorResult.results.entries())
         .map(([ label, value ]) => `<b>${label}:</b> ${value}`)
-        .join("<br>");
+        .join("<br>") + note;
 });
 
 /**

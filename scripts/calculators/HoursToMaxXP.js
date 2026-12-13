@@ -31,16 +31,18 @@ export class HoursToMaxXP extends Calculator {
     /**
      * @public
      * @param {Record<string, number>} inputs
-     * @returns {Map<string, number|string>}
+     * @returns {Result}
      */
     calculate({ xpPerHour, maxXp }) {
         // TODO: Take the current time of day into account since you can end up in a situation where *technically* you get an extra skip
         const totalHours = maxXp / xpPerHour;
         const totalHoursWithSpeedups = totalHours - Math.floor(totalHours / 24) * HoursToMaxXP.DAILY_HOUR_SKIP;
 
-        return new Map([
-            [ "Total Hours", totalHours ],
-            [ "Total Hours With Speedups", totalHoursWithSpeedups ]
-        ]);
+        return {
+            results: new Map([
+                [ "Total Hours", totalHours ],
+                [ "Total Hours With Speedups", totalHoursWithSpeedups ]
+            ])
+        };
     }
 }

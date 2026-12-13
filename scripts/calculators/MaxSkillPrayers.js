@@ -9,7 +9,7 @@ export class MaxSkillPrayers extends Calculator {
      * @public
      * @readonly
      */
-    static NAME = "Max Prayers";
+    static NAME = "Max Skill Prayers";
 
     /**
      * @public
@@ -42,7 +42,7 @@ export class MaxSkillPrayers extends Calculator {
     /**
      * @public
      * @param {Record<string, number>} inputs
-     * @returns {Map<string, number|string>}
+     * @returns {Result}
      */
     calculate({ stellatie, stellatieOffset, covenite, coveniteOffset, skillShardVouchers, dawnium, luminium }) {
         const totalStellatie = stellatie + this.calculateMaxBought(dawnium, luminium, MaxSkillPrayers);
@@ -50,11 +50,13 @@ export class MaxSkillPrayers extends Calculator {
         const totalVouchers = skillShardVouchers + this.calculateMilestones(totalCovenite, coveniteOffset);
         const totalShards = totalVouchers * MaxSkillPrayers.SHARDS_PER_VOUCHER;
 
-        return new Map([
-            [ "Stellatie", totalStellatie ],
-            [ "Covenite", totalCovenite ],
-            [ "Skill Shard Vouchers", totalVouchers ],
-            [ "Shards", totalShards ]
-        ]);
+        return {
+            results: new Map([
+                [ "Stellatie", totalStellatie ],
+                [ "Covenite", totalCovenite ],
+                [ "Skill Shard Vouchers", totalVouchers ],
+                [ "Shards", totalShards ]
+            ])
+        };
     }
 }
