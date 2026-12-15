@@ -1,3 +1,8 @@
+interface CalculatorType {
+    readonly NAME: string;
+    new(): Calculator;
+}
+
 interface Input {
     name: string;
     inputName: string;

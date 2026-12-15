@@ -1,0 +1,125 @@
+/// @ts-check
+/// <reference path="../index.d.ts" />
+
+import { Tooltip } from "./Tooltip.js";
+import { DropList } from "./DropList.js";
+import { CalculatorInput } from "./CalculatorInput.js";
+import { Calculator } from "../calculators/Calculator.js";
+
+export class CalculatorForm {
+
+    /**
+     * @public
+     * @readonly
+     * @type {HTMLElement}
+     */
+    element;
+
+    /**
+     * @private
+     * @readonly
+     * @type {HTMLDivElement}
+     */
+    resultContent;
+
+    /**
+     * @private
+     * @type {Calculator?}
+     */
+    calculator;
+
+    /**
+     * @param {HTMLFormElement} form
+     * @param {HTMLDivElement} resultContent
+     */
+    constructor(form, resultContent) {
+        this.element = form;
+        this.resultContent = resultContent;
+
+        this.element.addEventListener("submit", this.onSubmit.bind(this));
+    }
+
+    /**
+     * @param {Calculator?} calculator
+     * @returns {void}
+     */
+    setCalculator(calculator) {
+        this.calculator = calculator;
+        this.element.innerHTML = "";
+
+        Tooltip.removeAllToolTips();
+        this.resultContent.parentElement?.classList.add("hidden");
+
+        if (this.calculator) {
+            this.calculator.getInputs().forEach((input) => this.element.appendChild(new CalculatorInput(input).element));
+            this.element.appendChild(this.createSubmitButton());
+        } else {
+            this.element.innerHTML = "<h2>Please select a calculation</h2>";
+        }
+    }
+
+    /**
+     * @private
+     * @param {SubmitEvent} event
+     * @returns {void}
+     */
+    onSubmit(event) {
+        event.preventDefault();
+
+        if (!this.calculator) return;
+
+        /**
+         * @type {DropList[]}
+         */
+        const banners = [];
+        /**
+         * @type {Map<string, string|number>}
+         */
+        const remainingItems = new Map();
+        const calculatorResult = this.collectResult(this.calculator);
+        const results = Array.from(calculatorResult.results.entries());
+        this.resultContent.innerHTML = calculatorResult.note ? `<small>${calculatorResult.note}</small>` : "";
+
+        results.forEach(([ name, value ]) => {
+            if (typeof value == "object") {
+                banners.push(new DropList(value, name));
+            } else {
+                remainingItems.set(name, value);
+            }
+        });
+
+        if (remainingItems.size) {
+            this.resultContent.appendChild(new DropList(remainingItems).element);
+        }
+
+        banners.forEach((banner) => this.resultContent.appendChild(banner.element));
+        this.resultContent.parentElement?.classList.remove("hidden");
+    }
+
+    /**
+     * @private
+     * @param {Calculator} calculator
+     * @returns {Result}
+     */
+    collectResult(calculator) {
+        return calculator.calculate(Object.fromEntries(Array.from(this.element.getElementsByTagName("input"))
+            .filter((input) => input.type != "submit")
+            .map((input) => [ input.name, input.type == "number" ? parseInt(input.value) : +input.checked ])));
+    }
+
+    /**
+     * @private
+     * @returns {HTMLDivElement}
+     */
+    createSubmitButton() {
+        const submitWrapper = document.createElement("div");
+        const submit = document.createElement("input");
+        submit.type = "submit";
+        submit.value = "Calculate";
+
+        submitWrapper.classList.add("calculator-submit");
+        submitWrapper.appendChild(submit);
+
+        return submitWrapper;
+    }
+}
