@@ -32,6 +32,10 @@ if (
     !(resultContent instanceof HTMLDivElement)
 ) throw new Error("Missing Nodes");
 
-const calculatorSelection = new CalculatorSelection(selection, calculators, new CalculatorForm(form, resultContent));
+const calculatorForm = new CalculatorForm(form, resultContent);
+const calculatorSelection = new CalculatorSelection(selection, calculators, calculatorForm);
 
 window.addEventListener("popstate", () => calculatorSelection.swapUsingUrl());
+window.addEventListener("keydown", (event) => {
+    if (event.key.toLowerCase() == "enter") calculatorForm.onSubmit(event);
+})

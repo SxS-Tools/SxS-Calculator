@@ -40,6 +40,7 @@ export class CalculatorForm {
     }
 
     /**
+     * @public
      * @param {Calculator?} calculator
      * @returns {void}
      */
@@ -59,8 +60,8 @@ export class CalculatorForm {
     }
 
     /**
-     * @private
-     * @param {SubmitEvent} event
+     * @public
+     * @param {Event} event
      * @returns {void}
      */
     onSubmit(event) {
