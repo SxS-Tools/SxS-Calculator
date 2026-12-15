@@ -1,7 +1,10 @@
+@import url("./banner.css");
+
 :root {
     --max-width: 700px;
     --font-size: 14px;
     --ui-padding: 1rem;
+    --half-ui-padding: calc(var(--ui-padding) / 2);
     --select-padding: 0.2rem;
     --input-padding: 0.4rem;
     --border-radius: 0.4rem;
@@ -97,7 +100,7 @@ input:focus, select:focus {
     background-color: var(--tooltip-background);
     border: var(--border);
     border-radius: var(--border-radius);
-    padding: calc(var(--ui-padding) / 2);
+    padding: var(--half-ui-padding);
     z-index: 100;
 }
 
@@ -106,13 +109,12 @@ input:focus, select:focus {
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    min-width: 100vw;
     min-height: 100vh;
     gap: var(--ui-padding);
 
     footer {
         background-color: var(--secondary);
-        width: 100vw;
+        width: 100%;
         padding: var(--ui-padding);
     
         .footer-content {
@@ -164,8 +166,8 @@ input:focus, select:focus {
                 flex: calc(50% - var(--ui-padding));
                 align-items: flex-start;
                 justify-content: space-between;
-                row-gap: calc(var(--ui-padding) / 3);
-                max-width: calc(50% - var(--ui-padding) / 2);
+                row-gap: var(--input-padding);
+                max-width: calc(50% - var(--half-ui-padding));
     
                 input[type="number"] {
                     width: 100%;
@@ -208,12 +210,14 @@ input:focus, select:focus {
             display: flex;
             background-color: var(--box-result);
             flex-direction: column;
-            gap: calc(var(--ui-padding) / 2);
+            gap: var(--half-ui-padding);
             border-radius: var(--border-radius);
             padding: var(--ui-padding);
     
-            #calculator-result-paragraph {
-                line-height: 1.5rem;
+            #calculator-result-content {
+                display: flex;
+                flex-direction: column;
+                gap: var(--ui-padding);
             }
         }
     

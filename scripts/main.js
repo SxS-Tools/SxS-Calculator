@@ -1,14 +1,14 @@
 /// @ts-check
 /// <reference path="./index.d.ts" />
 
-import { Tooltip } from "./Tooltip.js";
+import { Tooltip } from "./elements/Tooltip.js";
+import { DropList } from "./elements/DropList.js";
 import { Calculator } from "./calculators/Calculator.js";
 import { PlayerIDInfo } from "./calculators/PlayerIDInfo.js";
 import { HoursToMaxXP } from "./calculators/HoursToMaxXP.js";
 import { MaxRelicGachas } from "./calculators/MaxRelicGachas.js";
 import { MaxSkillPrayers } from "./calculators/MaxSkillPrayers.js";
 import { MaxFantomonSummons } from "./calculators/MaxFantomonSummons.js";
-import { PredictFantomonSummons } from "./calculators/PredictFantomonSummons.js";
 
 /**
  * @type {{ readonly NAME: string, new(): Calculator }[]}
@@ -18,14 +18,13 @@ const calculators = [
     HoursToMaxXP,
     MaxRelicGachas,
     MaxSkillPrayers,
-    MaxFantomonSummons,
-    PredictFantomonSummons
+    MaxFantomonSummons
 ];
 const calculatorInstances = new Map(calculators.map((calculator) => [ calculator.NAME, new calculator() ]));
 const form = document.getElementById("calculator-form");
 const selection = document.getElementById("calculator-selection");
 const result = document.getElementById("calculator-result");
-const resultText = document.getElementById("calculator-result-paragraph");
+const resultContent = document.getElementById("calculator-result-content");
 
 if (
     !form ||
@@ -34,8 +33,8 @@ if (
     !(selection instanceof HTMLSelectElement) ||
     !result ||
     !(result instanceof HTMLDivElement) ||
-    !resultText ||
-    !(resultText instanceof HTMLParagraphElement)
+    !resultContent ||
+    !(resultContent instanceof HTMLDivElement)
 ) throw new Error("Missing Nodes");
 
 const option = document.createElement("option");
@@ -63,8 +62,8 @@ selection.addEventListener("change", () => {
     form.innerHTML = "";
 
     Tooltip.removeAllToolTips();
-    div.classList.add("calculator-submit");
     result.classList.add("hidden");
+    div.classList.add("calculator-submit");
     calculator.getInputs().forEach((input) => form.appendChild(makeInput(input)));
     div.appendChild(submit);
     form.appendChild(div);
@@ -78,12 +77,32 @@ form.addEventListener("submit", (event) => {
     const calculatorResult = calculator.calculate(Object.fromEntries(Array.from(form.getElementsByTagName("input"))
         .filter((input) => input.type != "submit")
         .map((input) => [ input.name, input.type == "number" ? parseInt(input.value) : +input.checked ])));
-    const note = calculatorResult.note ? `<br><small>${calculatorResult.note}</small>` : "";
+    const results = Array.from(calculatorResult.results.entries());
+    /**
+     * @type {DropList[]}
+     */
+    const banners = [];
+    /**
+     * @type {Map<string, string|number>}
+     */
+    const remainingItems = new Map();
+    resultContent.innerHTML = calculatorResult.note ? `<small>${calculatorResult.note}</small>` : "";
 
+    results.forEach(([ name, value ]) => {
+        if (typeof value == "object") {
+            banners.push(new DropList(value, name));
+        } else {
+            remainingItems.set(name, value);
+        }
+    });
+
+    resultContent.appendChild(new DropList(remainingItems).element);
+    banners.forEach((banner) => resultContent.appendChild(banner.element));
     result.classList.remove("hidden");
-    resultText.innerHTML = Array.from(calculatorResult.results.entries())
-        .map(([ label, value ]) => `<b>${label}:</b> ${value}`)
-        .join("<br>") + note;
+    // resultText.innerHTML = Array.from(calculatorResult.results.entries())
+    //     .filter(([ value ]) => )
+    //     .map(([ label, value ]) => `<b>${label}:</b> ${value}`)
+    //     .join("<br>") + note;
 });
 
 /**

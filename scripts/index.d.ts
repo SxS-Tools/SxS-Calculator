@@ -9,7 +9,12 @@ interface Input {
     max?: number;
 }
 
+interface Banner {
+    pulls: number;
+    estimatedDrops: Map<string, number>;
+}
+
 interface Result {
     note?: string;
-    results: Map<string, number|string>;
+    results: Map<string, number|string|Banner>;
 }

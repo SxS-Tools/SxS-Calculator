@@ -1,0 +1,40 @@
+.banner {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    border: var(--border);
+    border-radius: var(--border-radius);
+
+    .banner-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: var(--box-title);
+        border-radius: var(--border-radius);
+        padding: var(--half-ui-padding);
+        
+    }
+
+    .banner-table {
+        width: stretch;
+        text-align: left;
+        border-collapse: collapse;
+
+        tr {
+            border-bottom: 0.1rem solid var(--box-result);
+        }
+
+        tr:last-child {
+            border-bottom: none;
+        }
+
+        th, td {
+            width: 50%;
+            padding: var(--half-ui-padding);
+        }
+
+        th:first-child, td:first-child {
+            border-right: var(--border-size) solid var(--box-title);
+        }
+    }
+}

@@ -37,8 +37,8 @@ export class MaxFantomonSummons extends Calculator {
      */
     getInputs() {
         return [
-            { name: "Bond Trinkets", inputName: "trinkets", type: "NUMBER", essential: true },
-            { name: "Milestone Offset", inputName: "milestoneOffset", type: "NUMBER", essential: true },
+            { name: "Bond trinkets", inputName: "trinkets", type: "NUMBER", essential: true },
+            { name: "Milestone offset", inputName: "milestoneOffset", type: "NUMBER", essential: true },
             { name: "Dawnium", inputName: "dawnium", type: "NUMBER" },
             { name: "Luminium", inputName: "luminium", type: "NUMBER" }
         ];
@@ -52,20 +52,25 @@ export class MaxFantomonSummons extends Calculator {
     calculate({ trinkets, milestoneOffset, dawnium, luminium }) {
         const totalTrinkets = trinkets + this.calculateMaxBought(dawnium, luminium, MaxFantomonSummons);
         const totalMilestones = this.calculateMilestones(totalTrinkets, milestoneOffset);
+        /**
+         * @type {[string, number|Banner][]}
+         */
+        const results = [
+            [ "Fantomon Summon", { pulls: totalTrinkets, estimatedDrops: new Map([
+                [ "Legendary fantomons", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.legendaryFantomon) ],
+                [ "Legendary shards", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.legendaryShard) ],
+                [ "Summon crystals", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.summonCrystal) ],
+                [ "Epic fantomons", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicFantomon) ],
+                [ "Epic shards", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicShard) ],
+                [ "Epic aptitude materials", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicAptitudeMaterial) ],
+                [ "Rare aptitude materials", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.rareAptitudeMaterial) ]
+            ]) } ],
+            [ "Total milestones", totalMilestones ]
+        ];
 
         return {
             note: "Estimations do not take the current pity states into account.",
-            results: new Map([
-                [ "Bond Trinkets", totalTrinkets ],
-                [ "Total Milestones", totalMilestones ],
-                [ "Estimated Legendary Fantomons", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.legendaryFantomon) ],
-                [ "Estimated Legendary Shards", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.legendaryShard) ],
-                [ "Estimated Summon Crystals", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.summonCrystal) ],
-                [ "Estimated Epic Fantomons", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicFantomon) ],
-                [ "Estimated Epic Shards", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicShard) ],
-                [ "Estimated Epic Aptitude Materials", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.epicAptitudeMaterial) ],
-                [ "Estimated Rare Aptitude Materials", this.calculateWithChance(totalTrinkets, MaxFantomonSummons.PULL_ODDS.rareAptitudeMaterial) ]
-            ])
+            results: new Map(results)
         };
     }
 }

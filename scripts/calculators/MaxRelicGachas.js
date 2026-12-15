@@ -65,25 +65,81 @@ export class MaxRelicGachas extends Calculator {
     ];
 
     /**
+     * @private
+     * @readonly
+     */
+    static RARE_PULL_ODDS = {
+        legendary: { chance: 0.0012 },
+        legendaryShard: { chance: 0.0184, amount: 3 },
+        epic: { chance: 0.01 },
+        epicShard: { chance: 0.1103, amount: 3 },
+        rare: { chance: 0.1246 },
+        rareShard: { chance: 0.7355, amount: 3 }
+    };
+
+    /**
+     * @private
+     * @readonly
+     */
+    static EPIC_PULL_ODDS = {
+        mythic: { chance: 0.0012 },
+        mythicShard: { chance: 0.0276, amount: 5 },
+        legendary: { chance: 0.01 },
+        legendaryShard: { chance: 0.1379, amount: 5 },
+        epic: { chance: 0.1246 },
+        epicShard: { chance: 0.6987, amount: 5 }
+    };
+
+    /**
+     * @private
+     * @readonly
+     */
+    static LEGENDARY_PULL_ODDS = {
+        mythic: { chance: 0.0109 },
+        mythicShard: { chance: 0.1419, amount: 5 },
+        legendary: { chance: 0.1663 },
+        legendaryShard: { chance: 0.6809, amount: 5 }
+    };
+
+    /**
+     * @private
+     * @readonly
+     */
+    static MYTHIC_PULL_ODDS = {
+        mythic: { chance: 0.1868 },
+        mythicShard: { chance: 0.8132, amount: 5 }
+    };
+
+    /**
+     * @private
+     * @readonly
+     */
+    static ELEMENTAL_PULL_ODDS = {
+        mythic: { chance: 0.0426 },
+        legendary: { chance: 0.1663 },
+        epic: { chance: 0.7911 }
+    };
+
+    /**
      * @public
      * @return {Input[]}
      */
     getInputs() {
         return [
-            { name: "Rare Auroral Badge", inputName: "rare", type: "NUMBER", essential: true },
-            { name: "Epic Auroral Badge", inputName: "epic", type: "NUMBER", essential: true },
-            { name: "Legendary Auroral Badge", inputName: "legendary", type: "NUMBER", essential: true },
-            { name: "Mythic Auroral Badge", inputName: "mythic", type: "NUMBER", essential: true },
-            { name: "Auroral Elemental Badge", inputName: "elemental", type: "NUMBER", essential: true },
+            { name: "Rare auroral badge", inputName: "rare", type: "NUMBER", essential: true },
+            { name: "Epic auroral badge", inputName: "epic", type: "NUMBER", essential: true },
+            { name: "Legendary auroral badge", inputName: "legendary", type: "NUMBER", essential: true },
+            { name: "Mythic auroral badge", inputName: "mythic", type: "NUMBER", essential: true },
+            { name: "Auroral elemental badge", inputName: "elemental", type: "NUMBER", essential: true },
             {
-                name: "Rounded Milestone Points In Tens",
+                name: "Rounded milestone points in tens",
                 inputName: "roundedPoints",
                 type: "NUMBER",
                 note: "You can find this in your milestone rewards menu as total pts.",
                 essential: true
             },
             {
-                name: "Next 2 Milestones Same Tenth",
+                name: "Next 2 milestones same tenth",
                 inputName: "isAtTenth",
                 type: "TOGGLE",
                 note: "Are the next 2 milestones at the same tenth (e.g. 2.01K and 2.01K)?",
@@ -91,7 +147,7 @@ export class MaxRelicGachas extends Calculator {
                 default: true
             },
             {
-                name: "Current Milestone Progress",
+                name: "Current milestone progress",
                 inputName: "milestoneOffset",
                 type: "NUMBER",
                 note: "The n in the n/5 milestone progress shown in the gacha.",
@@ -160,12 +216,39 @@ export class MaxRelicGachas extends Calculator {
         }
 
         return {
+            note: "Estimations do not take the current pity states into account.",
             results: new Map([
-                [ "Total Rare Pulls", pulls.rare ],
-                [ "Total Epic Pulls", pulls.epic ],
-                [ "Total Legendary Pulls", pulls.legendary ],
-                [ "Total Mythic Pulls", pulls.mythic ],
-                [ "Total Elemental Pulls", pulls.elemental ]
+                [ "Rare Relic", { pulls: pulls.rare, estimatedDrops: new Map([
+                    [ "Legendary relics", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.legendary) ],
+                    [ "Legendary shards", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.legendaryShard) ],
+                    [ "Epic relics", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.epic) ],
+                    [ "Epic shards", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.epicShard) ],
+                    [ "Rare relics", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.rare) ],
+                    [ "Rare shards", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.rareShard) ],
+                ]) } ],
+                [ "Epic Relic", { pulls: pulls.epic, estimatedDrops: new Map([
+                    [ "Mythic relics", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.mythic) ],
+                    [ "Mythic shards", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.mythicShard) ],
+                    [ "Legendary relics", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.legendary) ],
+                    [ "Legendary shards", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.legendaryShard) ],
+                    [ "Epic relics", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.epic) ],
+                    [ "Epic shards", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.epicShard) ]
+                ]) } ],
+                [ "Legendary Relic", { pulls: pulls.legendary, estimatedDrops: new Map([
+                    [ "Mythic relics", this.calculateWithChance(pulls.legendary, MaxRelicGachas.LEGENDARY_PULL_ODDS.mythic) ],
+                    [ "Mythic shards", this.calculateWithChance(pulls.legendary, MaxRelicGachas.LEGENDARY_PULL_ODDS.mythicShard) ],
+                    [ "Legendary relics", this.calculateWithChance(pulls.legendary, MaxRelicGachas.LEGENDARY_PULL_ODDS.legendary) ],
+                    [ "Legendary shards", this.calculateWithChance(pulls.legendary, MaxRelicGachas.LEGENDARY_PULL_ODDS.legendaryShard) ]
+                ]) } ],
+                [ "Mythic Relic", { pulls: pulls.mythic, estimatedDrops: new Map([
+                    [ "Mythic relics", this.calculateWithChance(pulls.mythic, MaxRelicGachas.MYTHIC_PULL_ODDS.mythic) ],
+                    [ "Mythic shards", this.calculateWithChance(pulls.mythic, MaxRelicGachas.MYTHIC_PULL_ODDS.mythicShard) ]
+                ]) } ],
+                [ "Elemental Relic", { pulls: pulls.elemental, estimatedDrops: new Map([
+                    [ "Mythic relics", this.calculateWithChance(pulls.elemental, MaxRelicGachas.ELEMENTAL_PULL_ODDS.mythic) ],
+                    [ "Legendary relics", this.calculateWithChance(pulls.elemental, MaxRelicGachas.ELEMENTAL_PULL_ODDS.legendary) ],
+                    [ "Epic relics", this.calculateWithChance(pulls.elemental, MaxRelicGachas.ELEMENTAL_PULL_ODDS.epic) ]
+                ]) } ]
             ])
         };
     }
