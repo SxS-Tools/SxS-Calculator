@@ -228,7 +228,16 @@ input:focus, select:focus {
 }
 
 @media screen and (max-width: 450px) {
+    input[type="number"] {
+        max-width: none !important;
+    }
+
     .title {
         flex-direction: column;
+    }
+
+    .calculator-input {
+        flex: 100% !important;
+        max-width: none !important;
     }
 }
