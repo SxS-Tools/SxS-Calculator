@@ -60,7 +60,7 @@ export class CalculatorSelection {
         const calculator = new URLSearchParams(location.search).get(CalculatorSelection.CALCULATOR_QUERY_KEY);
 
         if (calculator == this.element.value) return;
-        
+
         this.element.value = calculator ?? "";
 
         if (calculator && this.calculators.has(calculator)) {

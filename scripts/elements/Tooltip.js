@@ -44,8 +44,8 @@ export class Tooltip {
     to;
 
     /**
-     * @param {string} id 
-     * @param {string} innerHTML 
+     * @param {string} id
+     * @param {string} innerHTML
      */
     constructor(id, innerHTML) {
         this.tooltip = document.createElement("span");
@@ -78,7 +78,6 @@ export class Tooltip {
             this.from.addEventListener("mouseover", this.addHandler);
             this.from.addEventListener("mouseleave", this.removeHandler);
         }
-        
     }
 
     /**

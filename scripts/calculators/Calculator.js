@@ -64,8 +64,8 @@ export class Calculator {
 
     /**
      * @protected
-     * @param {number} rolls 
-     * @param {{ chance: number, amount?: number }} rate 
+     * @param {number} rolls
+     * @param {{ chance: number, amount?: number }} rate
      * @returns {number}
      */
     calculateWithChance(rolls, rate) {

@@ -116,7 +116,7 @@ input:focus, select:focus {
         background-color: var(--secondary);
         width: 100%;
         padding: var(--ui-padding);
-    
+
         .footer-content {
             display: flex;
             align-items: center;
@@ -126,7 +126,7 @@ input:focus, select:focus {
             gap: var(--ui-padding);
             margin-left: auto;
             margin-right: auto;
-    
+
             img {
                 width: 2rem;
             }
@@ -141,25 +141,25 @@ input:focus, select:focus {
         border-radius: var(--border-radius);
         overflow: hidden;
         margin: var(--ui-padding);
-    
+
         .title {
             display: flex;
             background-color: var(--box-title);
             border-radius: var(--border-radius);
             gap: var(--ui-padding);
             padding: var(--ui-padding);
-    
+
             h1 {
                 font-size: x-large;
             }
         }
-    
+
         #calculator-form {
             display: flex;
             flex-flow: row wrap;
             gap: var(--ui-padding);
             padding: var(--ui-padding);
-        
+
             .calculator-input {
                 display: flex;
                 flex-direction: column;
@@ -168,7 +168,7 @@ input:focus, select:focus {
                 justify-content: space-between;
                 row-gap: var(--input-padding);
                 max-width: calc(50% - var(--half-ui-padding));
-    
+
                 input[type="number"] {
                     width: 100%;
                     max-width: calc(var(--max-width) / 3);
@@ -200,12 +200,12 @@ input:focus, select:focus {
                     }
                 }
             }
-    
+
             .calculator-submit {
                 width: 100%;
             }
         }
-    
+
         #calculator-result {
             display: flex;
             background-color: var(--box-result);
@@ -213,14 +213,14 @@ input:focus, select:focus {
             gap: var(--half-ui-padding);
             border-radius: var(--border-radius);
             padding: var(--ui-padding);
-    
+
             #calculator-result-content {
                 display: flex;
                 flex-direction: column;
                 gap: var(--ui-padding);
             }
         }
-    
+
         #calculator-result.hidden {
             display: none;
         }
