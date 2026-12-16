@@ -1,0 +1,51 @@
+@import url("./box.css");
+@import url("./tooltip.css");
+@import url("./input.css");
+@import url("./banner.css");
+@import url("./footer.css");
+
+:root {
+    --max-width: 700px;
+    --font-size: 14px;
+    --ui-padding: 1rem;
+    --half-ui-padding: calc(var(--ui-padding) / 2);
+    --select-padding: 0.2rem;
+    --input-padding: 0.4rem;
+    --border-radius: 0.4rem;
+    --border-size: 0.15rem;
+    --check-size: 0.2rem;
+    --background: #1E1E21;
+    --secondary: #2B2B30;
+    --tooltip-background: rgba(30, 30, 33, 0.98);
+    --box-title: #4E4E56;
+    --box-result: #363840;
+    --input-background: #353538;
+    --hover-input-background: #3C3C42;
+    --focus-input-background: #46464F;
+    --active-checkbox-background: #73A0F0;
+    --submit-background: #3F3F52;
+    --text-color: #FFF;
+    --essential-color: #DB6756;
+    --border: var(--border-size) solid #1C1C1F;
+}
+
+*, *::before, *::after {
+    color: var(--text-color);
+    font-family: sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    background-color: var(--background);
+    font-size: var(--font-size);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100vh;
+    gap: var(--ui-padding);
+}

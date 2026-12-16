@@ -1,0 +1,55 @@
+input, select {
+    background-color: var(--input-background);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    padding: var(--input-padding);
+    transition: background-color 0.2s;
+}
+
+input[type="submit"] {
+    background-color: var(--submit-background);
+}
+
+input[type="number"] {
+    appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button {
+    appearance: none;
+}
+
+input[type="checkbox"] {
+    appearance: none;
+    display: inline-grid;
+    width: calc(var(--input-padding) * 2 + 1rem);
+    height: calc(var(--input-padding) * 2 + 1rem);
+    place-content: center;
+}
+
+input[type="checkbox"]:checked {
+    background-color: var(--active-checkbox-background);
+}
+
+input[type="checkbox"]:checked::before {
+    content: "";
+    width: 0.5rem;
+    height: 1rem;
+    border: solid var(--text-color);
+    border-width: 0 var(--check-size) var(--check-size) 0;
+    transform: rotate(45deg);
+    margin-top: -0.25rem;
+}
+
+input:hover, select:hover {
+    background-color: var(--hover-input-background);
+}
+
+input:focus, select:focus {
+    outline: none;
+    background-color: var(--focus-input-background);
+}
+
+select {
+    cursor: pointer;
+    padding: var(--select-padding);
+}

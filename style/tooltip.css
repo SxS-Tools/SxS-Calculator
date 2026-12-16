@@ -1,0 +1,17 @@
+.tooltip {
+    position: absolute;
+    top: calc(100% + 0.3rem);
+    left: 0;
+    background-color: var(--tooltip-background);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    padding: var(--half-ui-padding);
+    z-index: 100;
+}
+
+.has-tooltip {
+    cursor: help;
+    text-decoration: underline dashed;
+    text-underline-offset: 0.2rem;
+    text-decoration-thickness: 0.05rem;
+}
