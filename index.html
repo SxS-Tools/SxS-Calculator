@@ -15,20 +15,26 @@
         <meta property="og:url" content="https://sxs-tools.github.io/SxS-Calculator">
     </head>
     <body>
-        <div class="content">
+        <div class="content flex">
             <div id="calculator-box">
-                <div class="title">
+                <div class="title flex">
                     <h1>SxS Calculator</h1>
                     <select id="calculator-selection"></select>
                 </div>
                 <form id="calculator-form"></form>
                 <div id="calculator-result" class="hidden">
-                    <h2>Result</h2>
+                    <span class="flex">
+                        <h2>Result</h2>
+                        <span class="calculator-locale flex">
+                            <label for="locales"><b>Use<br>Locale</b></label>
+                            <input id="locales" type="checkbox" />
+                        </span>
+                    </span>
                     <div id="calculator-result-content"></div>
                 </div>
             </div>
             <footer>
-                <div class="footer-content">
+                <div class="footer-content flex">
                     <span>
                         <b>© 2026 Silvia (Nexus 46).</b>
                         <p>Original content created and owned by the creator. All rights reserved.</p>

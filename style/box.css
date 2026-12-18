@@ -7,7 +7,6 @@
     margin: var(--ui-padding);
 
     .title {
-        display: flex;
         background-color: var(--box-title);
         border-radius: var(--border-radius);
         gap: var(--ui-padding);
@@ -25,11 +24,8 @@
         padding: var(--ui-padding);
 
         .calculator-input {
-            display: flex;
             flex-direction: column;
             flex: calc(50% - var(--ui-padding));
-            align-items: flex-start;
-            justify-content: space-between;
             row-gap: var(--input-padding);
             max-width: calc(50% - var(--half-ui-padding));
 
@@ -56,6 +52,10 @@
         border-radius: var(--border-radius);
         padding: var(--ui-padding);
 
+        .calculator-locale {
+            gap: var(--input-padding);
+        }
+
         #calculator-result-content {
             display: flex;
             flex-direction: column;
@@ -71,6 +71,10 @@
 @media screen and (max-width: 450px) {
     .title {
         flex-direction: column;
+
+        #calculator-selection {
+            width: 100%;
+        }
     }
 
     .calculator-input {

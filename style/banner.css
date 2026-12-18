@@ -6,9 +6,6 @@
     border-radius: var(--border-radius);
 
     .banner-title {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
         background-color: var(--box-title);
         border-radius: var(--border-radius);
         padding: var(--half-ui-padding);

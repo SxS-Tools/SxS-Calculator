@@ -18,7 +18,7 @@ export class CalculatorInput {
     constructor(input) {
         this.element = document.createElement("div");
 
-        this.element.classList.add("calculator-input");
+        this.element.classList.add("calculator-input", "flex-start");
         this.element.appendChild(this.createLabel(input));
         this.element.appendChild(this.createInput(input));
     }
@@ -95,7 +95,7 @@ export class CalculatorInput {
 
         element.addEventListener("input", () => history.replaceState({
             ...history.state,
-            [input.inputName]: element.type == "checkbox" ? element.value != "on" : element.value
+            [input.inputName]: element.type == "checkbox" ? element.checked : element.value
         }, "", location.search));
 
         return element;

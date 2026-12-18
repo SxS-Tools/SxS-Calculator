@@ -4,9 +4,6 @@ footer {
     padding: var(--ui-padding);
 
     .footer-content {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
         width: auto;
         max-width: var(--max-width);
         gap: var(--ui-padding);

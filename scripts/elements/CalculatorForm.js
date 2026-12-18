@@ -24,6 +24,13 @@ export class CalculatorForm {
 
     /**
      * @private
+     * @readonly
+     * @type {HTMLInputElement}
+     */
+    localesCheckbox;
+
+    /**
+     * @private
      * @type {Calculator?}
      */
     calculator;
@@ -31,10 +38,12 @@ export class CalculatorForm {
     /**
      * @param {HTMLFormElement} form
      * @param {HTMLDivElement} resultContent
+     * @param {HTMLInputElement} localesCheckbox
      */
-    constructor(form, resultContent) {
+    constructor(form, resultContent, localesCheckbox) {
         this.element = form;
         this.resultContent = resultContent;
+        this.localesCheckbox = localesCheckbox;
 
         this.element.addEventListener("submit", this.onSubmit.bind(this));
     }
@@ -83,14 +92,14 @@ export class CalculatorForm {
 
         results.forEach(([ name, value ]) => {
             if (typeof value == "object") {
-                banners.push(new DropList(value, name));
+                banners.push(new DropList(value, this.localesCheckbox.checked, name));
             } else {
                 remainingItems.set(name, value);
             }
         });
 
         if (remainingItems.size) {
-            this.resultContent.appendChild(new DropList(remainingItems).element);
+            this.resultContent.appendChild(new DropList(remainingItems, this.localesCheckbox.checked).element);
         }
 
         banners.forEach((banner) => this.resultContent.appendChild(banner.element));
