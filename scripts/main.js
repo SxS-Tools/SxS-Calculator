@@ -4,6 +4,7 @@
 import { PlayerIDInfo } from "./calculators/PlayerIDInfo.js";
 import { HoursToMaxXP } from "./calculators/HoursToMaxXP.js";
 import { CalculatorForm } from "./elements/CalculatorForm.js";
+import { XPRequirement } from "./calculators/XPRequirement.js";
 import { MaxRelicGachas } from "./calculators/MaxRelicGachas.js";
 import { MaxSkillPrayers } from "./calculators/MaxSkillPrayers.js";
 import { CalculatorSelection } from "./elements/CalculatorSelection.js";
@@ -15,6 +16,7 @@ import { MaxFantomonSummons } from "./calculators/MaxFantomonSummons.js";
 const calculators = [
     PlayerIDInfo,
     HoursToMaxXP,
+    XPRequirement,
     MaxRelicGachas,
     MaxSkillPrayers,
     MaxFantomonSummons

@@ -11,6 +11,12 @@ export class Calculator {
     static MILESTONE_REQUIREMENT = 50;
 
     /**
+     * @protected
+     * @readonly
+     */
+    static PRECISION = 2;
+
+    /**
      * @public
      * @abstract
      * @return {Input[]}
@@ -27,6 +33,16 @@ export class Calculator {
      */
     calculate(inputs) {
         throw new Error("Unimplemented");
+    }
+
+    /**
+     * @param {number} value
+     * @returns {number}
+     */
+    normalizedRound(value) {
+        const precisionFactor = Math.pow(10, Calculator.PRECISION);
+
+        return Math.round(value * precisionFactor) / precisionFactor;
     }
 
     /**

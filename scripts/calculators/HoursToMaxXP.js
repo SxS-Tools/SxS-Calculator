@@ -15,7 +15,7 @@ export class HoursToMaxXP extends Calculator {
      * @private
      * @readonly
      */
-    static DAILY_HOUR_SKIP = 2
+    static DAILY_HOUR_SKIP = 2;
 
     /**
      * @public
@@ -40,8 +40,8 @@ export class HoursToMaxXP extends Calculator {
 
         return {
             results: new Map([
-                [ "Total hours", totalHours ],
-                [ "Total hours with speedups", totalHoursWithSpeedups ]
+                [ "Total hours", this.normalizedRound(totalHours) ],
+                [ "Total hours with speedups", this.normalizedRound(totalHoursWithSpeedups) ]
             ])
         };
     }

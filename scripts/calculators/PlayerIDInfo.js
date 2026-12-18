@@ -51,11 +51,9 @@ export class PlayerIDInfo extends Calculator {
 
             return { results: new Map(result) };
         } else {
-            return {
-                results: new Map([
-                    [ "Incorrect ID", playerId ]
-                ])
-            };
+            return { results: new Map([
+                [ "Error", "Incorrect ID" ]
+            ]) };
         }
     }
 }
