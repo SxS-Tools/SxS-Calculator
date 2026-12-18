@@ -26,7 +26,7 @@ export class PlayerIDInfo extends Calculator {
      */
     getInputs() {
         return [
-            { name: "Player ID", inputName: "playerId", type: "NUMBER", essential: true }
+            { name: "Player ID", inputName: "playerId", type: "NUMBER", note: "Can be found in the profile banner.", noteGuide: "playerID.png", essential: true }
         ];
     }
 

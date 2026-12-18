@@ -1,4 +1,5 @@
 /// @ts-check
+/// <reference path="../index.d.ts" />
 
 export class Tooltip {
 
@@ -45,14 +46,18 @@ export class Tooltip {
 
     /**
      * @param {string} id
-     * @param {string} innerHTML
+     * @param {TooltipInfo} info
      */
-    constructor(id, innerHTML) {
+    constructor(id, info) {
         this.tooltip = document.createElement("span");
         this.tooltip.id = id;
-        this.tooltip.innerHTML = innerHTML;
+        this.tooltip.innerHTML = info.note ?? "";
         this.addHandler = this.add.bind(this);
         this.removeHandler = this.remove.bind(this);
+
+        if (info.noteGuide) {
+            this.tooltip.appendChild(this.createPreview(info.noteGuide));
+        }
 
         this.tooltip.classList.add("tooltip");
     }
@@ -123,5 +128,18 @@ export class Tooltip {
         if (event.relatedTarget == this.from) return;
 
         if (this.tooltip.parentElement) this.tooltip.remove();
+    }
+
+    /**
+     * @private
+     * @param {string} imageName
+     * @returns {HTMLImageElement}
+     */
+    createPreview(imageName) {
+        const image = document.createElement("img");
+
+        image.src = "resources/" + imageName;
+
+        return image;
     }
 }

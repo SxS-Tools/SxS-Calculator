@@ -132,25 +132,19 @@ export class MaxRelicGachas extends Calculator {
             { name: "Mythic auroral badge", inputName: "mythic", type: "NUMBER", essential: true },
             { name: "Auroral elemental badge", inputName: "elemental", type: "NUMBER", essential: true },
             {
-                name: "Rounded milestone points in tens",
-                inputName: "roundedPoints",
-                type: "NUMBER",
-                note: "You can find this in your milestone rewards menu as total pts.",
-                essential: true
-            },
-            {
-                name: "Next 2 milestones same tenth",
-                inputName: "isAtTenth",
-                type: "TOGGLE",
-                note: "Are the next 2 milestones at the same tenth (e.g. 2.01K and 2.01K)?",
-                essential: true,
-                default: true
+                name: "Current milestone sequence offset",
+                inputName: "sequenceOffset",
+                type: "SELECT",
+                note: "The current offset in the sequence of milestones. Due to in-game limitations this might not be possible to accurately track.",
+                baseText: "Select sequence offset",
+                options: MaxRelicGachas.MILESTONE_SEQUENCE.map((name) => name.charAt(0).toUpperCase() + name.slice(1))
             },
             {
                 name: "Current milestone progress",
                 inputName: "milestoneOffset",
                 type: "NUMBER",
                 note: "The n in the n/5 milestone progress shown in the gacha.",
+                noteGuide: "gachaCurrentMilestone.png",
                 essential: true,
                 max: MaxRelicGachas.GACHA_MILESTONE_REQUIREMENT - 1
             },
@@ -164,7 +158,7 @@ export class MaxRelicGachas extends Calculator {
      * @param {Record<string, number>} inputs
      * @returns {Result}
      */
-    calculate({ rare, epic, legendary, mythic, elemental, roundedPoints, isAtTenth, milestoneOffset, dawnium, luminium }) {
+    calculate({ rare, epic, legendary, mythic, elemental, sequenceOffset, milestoneOffset, dawnium, luminium }) {
         // Calculate how much is leftover after the initial pulls
         const leftovers = {
             epic: epic % MaxRelicGachas.BADGES_PER_PULL,
@@ -180,17 +174,14 @@ export class MaxRelicGachas extends Calculator {
             mythic: this.calculateGachaPulls(mythic),
             elemental: this.calculateGachaPulls(elemental)
         };
-        // Calculate the last milestone amount of points
-        const doubleMilestone = MaxRelicGachas.GACHA_MILESTONE_REQUIREMENT * 2;
-        const correctedRoundedPoints = Math.floor(roundedPoints / 10) * 10;
-        const lastMilestoneRequirement = Math.floor(correctedRoundedPoints / doubleMilestone) * doubleMilestone + (isAtTenth ? 0 : MaxRelicGachas.GACHA_MILESTONE_REQUIREMENT);
+        const originalSequenceOffset = sequenceOffset;
+        const previousSequenceOffset = (MaxRelicGachas.MILESTONE_SEQUENCE.length + sequenceOffset - 1) % MaxRelicGachas.MILESTONE_SEQUENCE.length;
         // Calculate the initial heap of points accumulated from pulls
         const initialPoints = Object.entries(pulls).reduce((acc, [rarity, pulls]) => acc + MaxRelicGachas.POINTS_PER_PULL[rarity] * pulls, 0);
 
         for (
-            let milestones = this.calculateMilestones(initialPoints, 0, MaxRelicGachas.GACHA_MILESTONE_REQUIREMENT),
-            points = lastMilestoneRequirement + milestoneOffset + initialPoints,
-            sequenceOffset = (lastMilestoneRequirement / MaxRelicGachas.GACHA_MILESTONE_REQUIREMENT + 1) % MaxRelicGachas.MILESTONE_SEQUENCE.length,
+            let milestones = this.calculateMilestones(initialPoints, milestoneOffset, MaxRelicGachas.GACHA_MILESTONE_REQUIREMENT),
+            points = previousSequenceOffset * MaxRelicGachas.GACHA_MILESTONE_REQUIREMENT + milestoneOffset + initialPoints,
             totalMilestones = this.calculateMilestones(points, 0, MaxRelicGachas.GACHA_MILESTONE_REQUIREMENT);
             milestones > 0;
             milestones--,
@@ -215,41 +206,50 @@ export class MaxRelicGachas extends Calculator {
             }
         }
 
+        /**
+         * @type {[string, string|Banner][]}
+         */
+        const results = [
+            [ "Rare Relic", { pulls: pulls.rare, estimatedDrops: new Map([
+                [ "Legendary relics", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.legendary) ],
+                [ "Legendary shards", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.legendaryShard) ],
+                [ "Epic relics", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.epic) ],
+                [ "Epic shards", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.epicShard) ],
+                [ "Rare relics", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.rare) ],
+                [ "Rare shards", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.rareShard) ],
+            ]) } ],
+            [ "Epic Relic", { pulls: pulls.epic, estimatedDrops: new Map([
+                [ "Mythic relics", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.mythic) ],
+                [ "Mythic shards", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.mythicShard) ],
+                [ "Legendary relics", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.legendary) ],
+                [ "Legendary shards", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.legendaryShard) ],
+                [ "Epic relics", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.epic) ],
+                [ "Epic shards", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.epicShard) ]
+            ]) } ],
+            [ "Legendary Relic", { pulls: pulls.legendary, estimatedDrops: new Map([
+                [ "Mythic relics", this.calculateWithChance(pulls.legendary, MaxRelicGachas.LEGENDARY_PULL_ODDS.mythic) ],
+                [ "Mythic shards", this.calculateWithChance(pulls.legendary, MaxRelicGachas.LEGENDARY_PULL_ODDS.mythicShard) ],
+                [ "Legendary relics", this.calculateWithChance(pulls.legendary, MaxRelicGachas.LEGENDARY_PULL_ODDS.legendary) ],
+                [ "Legendary shards", this.calculateWithChance(pulls.legendary, MaxRelicGachas.LEGENDARY_PULL_ODDS.legendaryShard) ]
+            ]) } ],
+            [ "Mythic Relic", { pulls: pulls.mythic, estimatedDrops: new Map([
+                [ "Mythic relics", this.calculateWithChance(pulls.mythic, MaxRelicGachas.MYTHIC_PULL_ODDS.mythic) ],
+                [ "Mythic shards", this.calculateWithChance(pulls.mythic, MaxRelicGachas.MYTHIC_PULL_ODDS.mythicShard) ]
+            ]) } ],
+            [ "Elemental Relic", { pulls: pulls.elemental, estimatedDrops: new Map([
+                [ "Mythic relics", this.calculateWithChance(pulls.elemental, MaxRelicGachas.ELEMENTAL_PULL_ODDS.mythic) ],
+                [ "Legendary relics", this.calculateWithChance(pulls.elemental, MaxRelicGachas.ELEMENTAL_PULL_ODDS.legendary) ],
+                [ "Epic relics", this.calculateWithChance(pulls.elemental, MaxRelicGachas.ELEMENTAL_PULL_ODDS.epic) ]
+            ]) } ]
+        ];
+
+        if (this.isSequenceOffsetUnreliable(originalSequenceOffset)) {
+            results.push([ "Warning", "The milestone offset is possibly wrong, ask the devs to not round milestones if you want accurate results." ]);
+        }
+
         return {
             note: "Estimations do not take the current pity states into account.",
-            results: new Map([
-                [ "Rare Relic", { pulls: pulls.rare, estimatedDrops: new Map([
-                    [ "Legendary relics", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.legendary) ],
-                    [ "Legendary shards", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.legendaryShard) ],
-                    [ "Epic relics", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.epic) ],
-                    [ "Epic shards", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.epicShard) ],
-                    [ "Rare relics", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.rare) ],
-                    [ "Rare shards", this.calculateWithChance(pulls.rare, MaxRelicGachas.RARE_PULL_ODDS.rareShard) ],
-                ]) } ],
-                [ "Epic Relic", { pulls: pulls.epic, estimatedDrops: new Map([
-                    [ "Mythic relics", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.mythic) ],
-                    [ "Mythic shards", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.mythicShard) ],
-                    [ "Legendary relics", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.legendary) ],
-                    [ "Legendary shards", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.legendaryShard) ],
-                    [ "Epic relics", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.epic) ],
-                    [ "Epic shards", this.calculateWithChance(pulls.epic, MaxRelicGachas.EPIC_PULL_ODDS.epicShard) ]
-                ]) } ],
-                [ "Legendary Relic", { pulls: pulls.legendary, estimatedDrops: new Map([
-                    [ "Mythic relics", this.calculateWithChance(pulls.legendary, MaxRelicGachas.LEGENDARY_PULL_ODDS.mythic) ],
-                    [ "Mythic shards", this.calculateWithChance(pulls.legendary, MaxRelicGachas.LEGENDARY_PULL_ODDS.mythicShard) ],
-                    [ "Legendary relics", this.calculateWithChance(pulls.legendary, MaxRelicGachas.LEGENDARY_PULL_ODDS.legendary) ],
-                    [ "Legendary shards", this.calculateWithChance(pulls.legendary, MaxRelicGachas.LEGENDARY_PULL_ODDS.legendaryShard) ]
-                ]) } ],
-                [ "Mythic Relic", { pulls: pulls.mythic, estimatedDrops: new Map([
-                    [ "Mythic relics", this.calculateWithChance(pulls.mythic, MaxRelicGachas.MYTHIC_PULL_ODDS.mythic) ],
-                    [ "Mythic shards", this.calculateWithChance(pulls.mythic, MaxRelicGachas.MYTHIC_PULL_ODDS.mythicShard) ]
-                ]) } ],
-                [ "Elemental Relic", { pulls: pulls.elemental, estimatedDrops: new Map([
-                    [ "Mythic relics", this.calculateWithChance(pulls.elemental, MaxRelicGachas.ELEMENTAL_PULL_ODDS.mythic) ],
-                    [ "Legendary relics", this.calculateWithChance(pulls.elemental, MaxRelicGachas.ELEMENTAL_PULL_ODDS.legendary) ],
-                    [ "Epic relics", this.calculateWithChance(pulls.elemental, MaxRelicGachas.ELEMENTAL_PULL_ODDS.epic) ]
-                ]) } ]
-            ])
+            results: new Map(results)
         };
     }
 
@@ -260,5 +260,13 @@ export class MaxRelicGachas extends Calculator {
      */
     calculateGachaPulls(badges) {
         return Math.floor(badges / MaxRelicGachas.BADGES_PER_PULL);
+    }
+
+    /**
+     * @param {number} offset
+     * @returns {boolean}
+     */
+    isSequenceOffsetUnreliable(offset) {
+        return MaxRelicGachas.MILESTONE_SEQUENCE.length - 5 > offset;
     }
 };

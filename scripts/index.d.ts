@@ -3,16 +3,27 @@ interface CalculatorType {
     new(): Calculator;
 }
 
-interface Input {
+interface TooltipInfo {
+    note?: string;
+    noteGuide?: string;
+}
+
+type Input = {
     name: string;
     inputName: string;
-    note?: string;
-    type: "NUMBER" | "TOGGLE" | string;
     essential?: boolean;
-    default?: boolean;
+} & TooltipInfo & ({
+    type: "NUMBER";
     min?: number;
     max?: number;
-}
+} | {
+    type: "TOGGLE";
+    checked?: boolean;
+} | {
+    type: "SELECT";
+    baseText: string;
+    options: string[];
+});
 
 interface Banner {
     pulls: number;

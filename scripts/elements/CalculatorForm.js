@@ -103,9 +103,17 @@ export class CalculatorForm {
      * @returns {Result}
      */
     collectResult(calculator) {
-        return calculator.calculate(Object.fromEntries(Array.from(this.element.getElementsByTagName("input"))
-            .filter((input) => input.type != "submit")
-            .map((input) => [ input.name, input.type == "number" ? parseInt(input.value) : +input.checked ])));
+        return calculator.calculate(Object.fromEntries(Array.from(this.element.getElementsByClassName("calculator-input-field"))
+            .filter((input) => !("type" in input) || input.type != "submit")
+            .map((input) => {
+                if (input instanceof HTMLInputElement) {
+                    return [ input.id, input.type == "checkbox" ? +input.checked : parseInt(input.value) ];
+                } else if (input instanceof HTMLSelectElement) {
+                    return [ input.id, input.value == "-1" ? 0 : parseInt(input.value) ];
+                } else {
+                    return [ input.id, "Unknown" ];
+                }
+            })));
     }
 
     /**

@@ -1,5 +1,6 @@
 @import url("./box.css");
 @import url("./tooltip.css");
+@import url("./essential.css");
 @import url("./input.css");
 @import url("./banner.css");
 @import url("./footer.css");
@@ -16,7 +17,7 @@
     --check-size: 0.2rem;
     --background: #1E1E21;
     --secondary: #2B2B30;
-    --tooltip-background: rgba(30, 30, 33, 0.98);
+    --tooltip-background: #2f2a2b;
     --box-title: #4E4E56;
     --box-result: #363840;
     --input-background: #353538;

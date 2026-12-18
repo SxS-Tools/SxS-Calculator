@@ -44,7 +44,7 @@ export class CalculatorInput {
             const id = input.inputName + "-tooltip";
 
             label.classList.add("has-tooltip");
-            new Tooltip(id, note).apply(label, labelWrapper);
+            new Tooltip(id, input).apply(label, labelWrapper);
         }
 
         labelWrapper.classList.add("calculator-input-label");
@@ -56,33 +56,82 @@ export class CalculatorInput {
     /**
      * @private
      * @param {Input} input
-     * @return {HTMLInputElement}
+     * @return {HTMLElement}
      */
     createInput(input) {
+        const element = input.type == "SELECT" ? this.createSelectElement(input) : this.createInputElement(input);
+        element.id = input.inputName;
+
+        element.classList.add("calculator-input-field");
+
+        return element;
+    }
+
+    /**
+     * @param {Input & { type: "NUMBER" | "TOGGLE" }} input
+     * @returns {HTMLInputElement}
+     */
+    createInputElement(input) {
         const element = document.createElement("input");
 
-        element.id = element.name = input.inputName;
+        element.id = input.inputName;
 
         if (input.type == "NUMBER") {
             element.type = "number";
             element.min = (input.min ?? 0).toString();
             element.value = history.state?.[input.inputName] ?? element.min;
             element.max = input.max?.toString() ?? "";
+
+            element.addEventListener("focusin", () => {
+                if (element.value == element.min) element.value = ""
+            });
+            element.addEventListener("focusout", () => {
+                if (!element.value) element.value = element.min;
+            });
         } else {
             element.type = "checkbox";
-            element.checked = history.state?.[input.inputName] ?? input.default ?? false;
+            element.checked = history.state?.[input.inputName] ?? input.checked ?? false;
         }
 
         element.addEventListener("input", () => history.replaceState({
             ...history.state,
             [input.inputName]: element.type == "checkbox" ? element.value != "on" : element.value
         }, "", location.search));
-        element.addEventListener("focusin", () => {
-            if (element.value == element.min) element.value = ""
+
+        return element;
+    }
+
+    /**
+     * @param {Input & { type: "SELECT" }} input
+     * @returns {HTMLSelectElement}
+     */
+    createSelectElement(input) {
+        const element = document.createElement("select");
+        const baseOption = document.createElement("option");
+
+        element.id = input.inputName;
+        baseOption.selected = true;
+        baseOption.disabled = true;
+        baseOption.innerText = input.baseText;
+        baseOption.value = "-1";
+
+        element.appendChild(baseOption);
+        input.options.forEach((option, index) => {
+            const optionElement = document.createElement("option");
+
+            optionElement.innerText = option;
+            optionElement.value = index.toString();
+
+            if (history.state?.[input.inputName] == index) {
+                optionElement.selected = true;
+            }
+
+            element.appendChild(optionElement);
         });
-        element.addEventListener("focusout", () => {
-            if (!element.value) element.value = element.min;
-        });
+        element.addEventListener("change", () => history.replaceState({
+            ...history.state,
+            [input.inputName]: element.value == "-1" ? undefined : parseInt(element.value)
+        }, "", location.search));
 
         return element;
     }
